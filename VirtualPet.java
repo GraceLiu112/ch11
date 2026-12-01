@@ -1,54 +1,52 @@
-public clas VirtualPet{
+public class VirtualPet{
 	private String name;
 	private int hunger;
 	private int happiness;
 	public VirtualPet(String name){
-		this.name;
-		int Hunger = 5;
-		int happiness = 5;	
+		this.name = name;
+		this.hunger = 5;
+		this.happiness = 5;	
 	}
 	public VirtualPet(String name, int hunger, int happiness){
-		this.name;
-		this.hunger;
-		this.happiness;
+		this.name = name;
+		this.hunger = hunger;
+		this.happiness = happiness;
 	}
-	public VirtualPet getName(){
-		reutrn name;
+	public String getName(){
+		return name;
 	}
-	public VirtualPet getHunger(){
-		reutrn Hunger;
+	public int getHunger(){
+		return hunger;
 	}
-	public VitualPet getHappiness(){
-		reutrn Happiness;
+	public int getHappiness(){
+		return happiness;
 	}
 	public void feed(){
-		if(feed !< 3){
-			hunger -= 3;
-		}
+		hunger -= 3;
+		if (hunger < 0){
+            hunger = 0;
+        }
 	}
 	public void play(){
-		if(happeiness !> 8 && hunger !> 9){
-			happeiness += 2;
-			hunger ++;
-		}
+		happiness += 2;
+        hunger += 1;
+		if (happiness > 10){
+            happiness = 10;
+        }
+		if (hunger > 10){
+            hunger = 10;
+        }
 	}
 	public boolean isHappy(){
-		if(getHappiness() >= 7 && getHunger() <= 4){
+		if(happiness >= 7 && hunger <= 4){
 			return true;
+		}
+		else{
+			return false;
 		}
 	}
 	public String toString(){
-		return 
+		return name + " (hunger " + hunger + ", happiness " + happiness + ")";
 	}
-
-
-
-
-
-
-
-
-
-
 
 }
