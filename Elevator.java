@@ -1,26 +1,36 @@
-public class Elevator {
-	private currentFloor;
-	private floorTravelled;
-	public Elevator(int topFloor){
-		this.currentFloor;
-		currentFloor = 1;
-		this.currentFloor;
-		currentFloor = 0;	
+public class Elevator{
+	private int currentFloor;
+	private int travelledFloor;
+	private int TopFloor;
+	public Elevator(int floor){
+		this.TopFloor = floor;
+		this.currentFloor = 1;
+		this.travelledFloor = 0;
 	}
-	public getCurrentFloor(){
+	public int getCurrentFloor(){
 		return currentFloor;
 	}
-	public getFloorsTravelled(){
-		return floorTravelled;
+	public int getFloorsTravelled(){
+		return travelledFloor;
 	}
 	public boolean goTo(int floor){
-		if(floor >= 1 && floor <= topfloor && floor != currentFloor){
-			
+		if(floor >= 1 && floor < TopFloor && floor != currentFloor){
+			if(floor == 1){
+				int f = currentFloor - floor;
+				travelledFloor += f;
+			}
+			else{
+				currentFloor = floor;
+				travelledFloor += floor;
+			}
+			return true;
 		}
+		else{
+			return false;
+		}
+		
 	}
 	public String toString(){
-		return 
+		return "floor " + currentFloor + " of 12";
 	}
-
-
 }
